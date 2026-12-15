@@ -13,7 +13,7 @@ services:
     logging: { driver: "json-file", options: { max-size: "50m", max-file: "5" } }
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.painter-front.rule=Host(`painter.yowyob.com`)"
+      - "traefik.http.routers.painter-front.rule=Host(`${DOMAINE:?}`)"
       - "traefik.http.routers.painter-front.entrypoints=websecure"
       - "traefik.http.routers.painter-front.tls=true"
       - "traefik.http.routers.painter-front.tls.certresolver=letsencrypt"

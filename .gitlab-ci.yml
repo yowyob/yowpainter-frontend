@@ -1,0 +1,17 @@
+include:
+  - project: 'stsafack/yowyob-deploy-agent'
+    ref: main
+    file: '/ci/modele-service.yml'
+
+variables:
+  SERVICE: painter-front
+  DOSSIER_DEV: /home/gi/yowpainter-frontend
+  CONTENEUR: yowpainter-frontend
+  SONDE_DEV: https://painter-dev.yowyob.com/
+  SERVICE_COMPOSE: yowpainter-frontend
+  PUBLICATION: "au-mieux"
+  # NEXT_PUBLIC_* sont figees dans l'image au moment du build : les defauts du
+  # Dockerfile visent la production. Valeurs publiques uniquement.
+  BUILD_ARG_NEXT_PUBLIC_API_URL: "https://painter-dev.yowyob.com/painter-api"
+  BUILD_ARG_NEXT_PUBLIC_APP_URL: "https://painter-dev.yowyob.com"
+  BUILD_ARG_NEXT_PUBLIC_BASE_DOMAIN: "yowyob.com"
