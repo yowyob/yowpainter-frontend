@@ -1,9 +1,14 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
-  typescript: { ignoreBuildErrors: true },
-  eslint: { ignoreDuringBuilds: true },
+  turbopack: {
+    root: projectRoot,
+  },
   images: {
     remotePatterns: [
       {
@@ -36,17 +41,6 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'yowpainter-backend-lpbz.onrender.com',
         pathname: '/**',
-      },
-      // Fichiers publics du noyau (oeuvres, avatars) : servis sans session, adresse permanente.
-      {
-        protocol: 'https',
-        hostname: 'kernel-core.yowyob.com',
-        pathname: '/api/public/files/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'kernel-core.yowyob.com',
-        pathname: '/kernel-api/api/public/files/**',
       },
     ],
   },
